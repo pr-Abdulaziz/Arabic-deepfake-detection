@@ -1,43 +1,48 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability"
+message: "If you use this code or build on its results, please cite the published article below."
+title: "Arabic Deepfake Text Detection"
 abstract: >-
-  Research code for a controlled cross-platform study of Arabic deepfake text
-  detection on Twitter/X and YouTube, comparing machine learning, sequence and
-  transformer models under three preprocessing views, in-domain and under
-  bidirectional cross-platform transfer.
+  Research code for identifying Arabic AI-generated text on Twitter/X and
+  YouTube. It compares machine-learning, sequence and transformer models under
+  three preprocessing views, in-domain and under cross-platform transfer in both
+  directions.
 type: software
 authors:
   - family-names: Alqahtani
-    given-names: Abdulaziz
-    affiliation: "Information and Computer Science Department, Interdisciplinary Research Center for Intelligent Secure Systems, King Fahd University of Petroleum and Minerals, Saudi Arabia"
+    given-names: Abdulaziz Hadi
+    affiliation: "Department of Information and Computer Science, King Fahd University of Petroleum & Minerals"
   - family-names: Sunba
-    given-names: Amal
-    affiliation: "Department of Computer Sciences, College of Computer and Information Sciences, Princess Nourah Bint Abdulrahman University, Riyadh, Saudi Arabia"
+    given-names: Amal Anas
+    affiliation: "Department of Information and Computer Science, King Fahd University of Petroleum & Minerals"
   - family-names: Helmy
     given-names: Tarek
-    affiliation: "Information and Computer Science Department, Interdisciplinary Research Center for Intelligent Secure Systems, King Fahd University of Petroleum and Minerals, Saudi Arabia"
+    affiliation: "Department of Information and Computer Science, King Fahd University of Petroleum & Minerals"
 repository-code: "https://github.com/pr-Abdulaziz/Arabic-deepfake-detection"
-year: 2026
 keywords:
-  - Arabic deepfake detection
-  - machine-generated text detection
-  - cross-platform detection
+  - Arabic AI-generated text detection
+  - deepfake text
+  - cross-platform generalization
   - text preprocessing
   - social media
   - transformers
 preferred-citation:
-  type: generic
-  title: "Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability"
+  type: article
+  title: "Identifying Arabic AI-Generated Text on Social Media: Preprocessing Choices and Cross-Platform Generalization"
   authors:
     - family-names: Alqahtani
-      given-names: Abdulaziz
+      given-names: Abdulaziz Hadi
     - family-names: Sunba
-      given-names: Amal
+      given-names: Amal Anas
     - family-names: Helmy
       given-names: Tarek
+  journal: "Journal of Undergraduate Research International"
+  publisher:
+    name: "King Fahd University of Petroleum & Minerals"
+  volume: 2
+  issue: "3B"
+  start: 56
+  end: 66
   year: 2026
-  url: "https://github.com/pr-Abdulaziz/Arabic-deepfake-detection"
-  notes: >-
-    A preprint record is not yet available. This entry will be replaced with the
-    arXiv reference, including its DOI, once the preprint is posted.
+  month: 11
+  doi: "10.64589/juri/231577"
+  url: "https://doi.org/10.64589/juri/231577"
