@@ -11,7 +11,7 @@ time, and each keeps its own terms. They are **not** covered by the repository
 | --- | --- | --- | --- |
 | Hugging Face logo | `site/assets/hf-logo.svg` | <https://huggingface.co/front/assets/huggingface_logo-noborder.svg> | Trademark of Hugging Face, Inc. Used to identify the platform. No endorsement is implied, and no trademark rights are granted by this repository. |
 | KFUPM logo | `site/assets/kfupm-logo.svg`, `readme_assets/kfupm-logo-tile.svg` | King Fahd University of Petroleum & Minerals; supplied by the authors | Trademark of King Fahd University of Petroleum & Minerals. Used to identify the authors' institution. The artwork is unaltered; the README copy only sits on a white plate so it stays visible in dark mode. No endorsement is implied, and no trademark rights are granted by this repository. |
-| JAIT logo | `site/assets/jait-logo.png`, `readme_assets/jait-logo-tile.png` | Cropped, without alteration, from the journal cover shown at <https://www.jait.us/> | Trademark of the *Journal of Advances in Information Technology* and its publisher. Used only to identify the journal that accepted the extended version. No endorsement is implied, and no trademark rights are granted by this repository. |
+| JAIT logo | `site/assets/jait-logo.png`, `readme_assets/jait-logo-tile.png` | Cropped, without alteration, from the journal cover shown at <https://www.jait.us/> | Trademark of the *Journal of Advances in Information Technology* and its publisher. Used only to identify the journal that accepted the extended study. No endorsement is implied, and no trademark rights are granted by this repository. |
 
 ## Pretrained models loaded at run time
 

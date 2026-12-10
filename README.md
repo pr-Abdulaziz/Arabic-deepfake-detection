@@ -35,7 +35,7 @@ King Fahd University of Petroleum & Minerals (KFUPM)
     </td>
     <td>
       <b>Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability</b><br>
-      <i>Journal of Advances in Information Technology</i> · an extended version of the JURI study, with additional experiments and extended analysis. Details will be added here once it is published.
+      <i>Journal of Advances in Information Technology</i> · an extended, in-depth study building on the JURI article, with additional experiments and deeper analysis. Details will be added here once it is published.
     </td>
   </tr>
 </table>
@@ -143,7 +143,7 @@ See the [detailed notebook guide](NOTEBOOK_GUIDE.md) for all 290 code-cell locat
 | --- | --- |
 | `Arabic_Deepfake_Detection_Twitter.ipynb` | Main Twitter/X training and evaluation pipeline |
 | `Arabic_Deepfake_Detection_Youtube.ipynb` | Main YouTube training and evaluation pipeline |
-| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary experiments (extended version) |
+| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary experiments (extended study) |
 | `EDA.ipynb` | Dataset exploration; inspect paths before running |
 | `evaluation_ml_dl.ipynb` | Artifact-based machine-learning and sequence-model evaluation |
 | `evaluation_transformers.ipynb` | Artifact-based transformer evaluation |
@@ -238,7 +238,7 @@ If you use this code or build on these results, please cite the published articl
 }
 ```
 
-The extended JAIT article will be added here once it is published.
+The extended JAIT study will be added here once it is published.
 
 ## License and copyright
 
