@@ -1,30 +1,117 @@
+<div align="center">
+
+<img src="readme_assets/kfupm-logo-tile.svg" alt="King Fahd University of Petroleum & Minerals (KFUPM)" height="46">
+
 # Arabic Deepfake Text Detection
 
-[Notebook guide](NOTEBOOK_GUIDE.md) · [Citation](#citation) · [License and copyright](#license-and-copyright)
+### Identifying Arabic AI-Generated Text on Social Media: Preprocessing Choices and Cross-Platform Generalization
 
-> The project page is offline until the paper is published. Its source is kept in [`site/`](site/) and the deployment workflow is disabled; both can be restored without rebuilding anything.
+Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy<br>
+King Fahd University of Petroleum & Minerals (KFUPM)
 
-Research code for comparing text representations, model families, and preprocessing choices for Arabic human-versus-generated text classification on Twitter/X and YouTube. Experiments include in-domain evaluation and bidirectional cross-platform transfer.
+[![Paper](https://img.shields.io/badge/Paper-JURI%202026-2C5E65?style=for-the-badge&logo=doi&logoColor=white)](https://doi.org/10.64589/juri/231577) [![Project page](https://img.shields.io/badge/Project%20page-1f2328?style=for-the-badge&logo=github&logoColor=white)](https://pr-abdulaziz.github.io/Arabic-deepfake-detection/) [![Reproduce](https://img.shields.io/badge/Reproduce-d9822b?style=for-the-badge&logo=readthedocs&logoColor=white)](#setup)
 
-Here, **deepfake text** refers to generated rewrites using deceptive strategies. The classifiers predict human versus generated text; they do not independently verify whether a statement is true.
+[Publications](#publications) · [Method](#method-at-a-glance) · [Results](#results) · [Findings](#key-findings) · [Setup](#setup) · [Notebook guide](NOTEBOOK_GUIDE.md) · [Citation](#citation)
 
-## Experimental design
+</div>
 
-Each preprocessing view is evaluated separately using fixed data partitions:
+## Publications
 
-- **Original:** the already-cleaned corpus, without additional experimental normalization.
-- **Manual:** additional conventional text normalization.
-- **Deepfake-aware:** task-oriented preprocessing intended to preserve potentially informative surface cues.
+<table>
+  <tr>
+    <td align="center" width="160">
+      <img src="https://img.shields.io/badge/JURI-2026-2C5E65?style=for-the-badge" alt="JURI 2026"><br>
+      <sub><b>Published</b></sub>
+    </td>
+    <td>
+      <b>Identifying Arabic AI-Generated Text on Social Media: Preprocessing Choices and Cross-Platform Generalization</b><br>
+      <i>Journal of Undergraduate Research International</i> 2(3B), 56–66 (2026) · <a href="https://doi.org/10.64589/juri/231577">doi:10.64589/juri/231577</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="readme_assets/jait-logo-tile.png" alt="Journal of Advances in Information Technology (JAIT)" height="44"><br>
+      <sub><b>Accepted · in production</b></sub>
+    </td>
+    <td>
+      <b>Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability</b><br>
+      <i>Journal of Advances in Information Technology</i> · the extended version, with additional experiments. Its details will be added here once it is published.
+    </td>
+  </tr>
+</table>
 
-The main experiments compare classical machine-learning classifiers, LSTM/Bi-LSTM sequence models, and fine-tuned Arabic transformers (AraBERTv2, MARBERTv2, and CAMeLBERT). A supplementary notebook evaluates mBERT and XLM-R in-domain.
+## Overview
 
-Cross-platform evaluation applies a source-platform model to the other platform without retraining. The source pipeline's preprocessing and feature/tokenization configuration must remain attached to that model. Platform, collection period, and generator differ together, so these results do not isolate a causal platform effect.
+Large language models make it easy to produce fluent Arabic text written to mislead, and detection that works on one platform may not carry over to another. This project compares classical machine-learning, sequence and transformer models for telling human-written from AI-generated Arabic posts on **Twitter/X** and **YouTube**, treating text preprocessing as a controlled experimental variable. Each model is tested on its own platform (in-domain) and, without retraining, on the other one (cross-platform).
+
+Here, **deepfake text** means AI-generated rewrites of real posts made with deceptive strategies. The classifiers predict human versus generated text; they do not verify whether a statement is true.
+
+## Method at a glance
+
+| Stage | What the study does |
+| --- | --- |
+| **Data** | Two previously built benchmarks pair authentic Arabic posts from Twitter/X and YouTube with AI-generated rewrites. Each rewrite applies one of six deception strategies: exaggeration, omission, contradiction, satirical tone, clickbait or mixed truths. |
+| **Preprocessing views** | **Original:** the cleaned text with no further normalization (the baseline). **Manual:** removes URLs, mentions, hashtags, emojis, diacritics and Latin characters, and collapses repeated characters. **Deepfake-aware:** targeted normalization that keeps cues which may separate human and AI text: typed placeholders on Twitter/X, a more conservative treatment on YouTube. |
+| **Models** | **Machine learning:** SVM, logistic regression and random forest on TF-IDF, Word2Vec-CBOW or FastText features. **Sequence:** LSTM and Bi-LSTM with random or static word embeddings. **Transformers:** fine-tuned AraBERTv2, MARBERTv2 and CAMeLBERT. |
+| **Evaluation** | Macro-F1 on fixed held-out test sets, in-domain on each platform and cross-platform in both directions. |
+
+Cross-platform evaluation applies a source-platform model to the other platform without retraining; the source pipeline's preprocessing and feature or tokenization configuration stays attached to that model. Platform, collection period and generator differ together, so these results do not isolate a causal platform effect.
+
+## Results
+
+Highest Macro-F1 among all evaluated models for each setting and preprocessing view, from Tables 4 and 8 of the [JURI article](https://doi.org/10.64589/juri/231577). **Bold** marks the best view in each row.
+
+| Setting | Original | Manual | Deepfake-aware |
+| --- | ---: | ---: | ---: |
+| Twitter/X, in-domain | **0.9912** <sub>CAMeLBERT</sub> | 0.9625 <sub>MARBERTv2</sub> | 0.9869 <sub>MARBERTv2</sub> |
+| YouTube, in-domain | **0.9409** <sub>MARBERTv2</sub> | 0.9354 <sub>MARBERTv2</sub> | 0.9369 <sub>MARBERTv2</sub> |
+| Twitter/X → YouTube | 0.7461 <sub>CAMeLBERT</sub> | **0.8364** <sub>MARBERTv2</sub> | 0.7613 <sub>SVM + FastText</sub> |
+| YouTube → Twitter/X | **0.9433** <sub>AraBERTv2</sub> | 0.9070 <sub>AraBERTv2</sub> | 0.9099 <sub>AraBERTv2</sub> |
+
+Arrows mark cross-platform transfer: trained on the first platform, tested on the second. These are single-seed results, so close scores should not be read as stable rankings.
+
+<details>
+<summary><b>Family means by preprocessing view (in-domain)</b></summary>
+
+Mean Macro-F1 across configurations in each model family. **Bold** identifies the highest mean within each row. Δ is the change from Original in **percentage points**, calculated before rounding; negative values indicate a reduction.
+
+**Twitter/X**
+
+| Model family (configurations) | Original | Manual | Manual Δ (pp) | Deepfake-aware | DF-aware Δ (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Machine learning (9) | **0.9581** | 0.9093 | −4.87 | 0.9548 | −0.33 |
+| Sequence models (6) | **0.9757** | 0.9344 | −4.13 | 0.9736 | −0.21 |
+| Arabic transformers (3) | **0.9906** | 0.9596 | −3.10 | 0.9857 | −0.48 |
+
+**YouTube**
+
+| Model family (configurations) | Original | Manual | Manual Δ (pp) | Deepfake-aware | DF-aware Δ (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Machine learning (9) | **0.8678** | 0.8587 | −0.91 | 0.8645 | −0.33 |
+| Sequence models (6) | **0.8898** | 0.8826 | −0.72 | 0.8888 | −0.10 |
+| Arabic transformers (3) | **0.9390** | 0.9303 | −0.88 | 0.9318 | −0.72 |
+
+Original has the highest family mean in these experiments. Deepfake-aware preprocessing partly recovers the Manual-view reduction but does not exceed Original in the displayed means. These are averages across configurations, not best-model scores. No uncertainty intervals are supplied for these descriptive means; single-seed results do not measure training-run variability. See the [table provenance and exact aggregate values](readme_assets/README.md).
+
+</details>
+
+## Key findings
+
+- **Transformers lead in-domain.** On both platforms, fine-tuned Arabic transformers scored highest, followed by sequence models and then classical machine learning. The best transformers significantly outperformed the strongest machine-learning and sequence baselines in the paper's family-level tests.
+- **Lighter preprocessing was usually better in-domain.** Keeping the original text generally gave the best results. Aggressive manual normalization often removed signals that aided detection; deepfake-aware preprocessing reduced that loss but did not consistently beat the original text.
+- **Transfer across platforms is much harder, and direction matters.** Cross-platform scores were consistently lower than in-domain scores, and transfer from YouTube to Twitter/X was more stable than the reverse. Manual preprocessing consistently helped Twitter/X → YouTube transfer, while the original view was generally more stable in the other direction.
+- **Omissions and contradictions are the hardest deceptions.** Error analysis found these two categories the most difficult on both platforms; mixed truths were also challenging on YouTube.
+
+**Scope.** The study covers two benchmark datasets, and each platform's generated texts came from a single LLM, so some patterns may reflect those generators rather than Arabic AI-generated text in general. All experiments use a single seed: sample-bootstrap intervals describe test-sample uncertainty, not training-run variability. There is no universally best preprocessing view; compare choices within the intended deployment setting.
 
 ## Preprocessing examples
 
-Each table shows **two synthetic Arabic examples**, with the same input processed under Original, Manual, and Deepfake-aware views. Outputs come from the actual platform-specific functions; these are illustrations, not quotations from the restricted dataset or model predictions.
+<details>
+<summary>Two synthetic Arabic examples under each view, produced by the actual platform functions</summary>
 
-### Twitter/X
+These are illustrations, not quotations from the restricted dataset or model predictions.
+
+**Twitter/X**
 
 | Preprocessing view | Example 1 | Example 2 |
 | --- | --- | --- |
@@ -34,7 +121,7 @@ Each table shows **two synthetic Arabic examples**, with the same input processe
 
 Manual preprocessing removes social-media elements and normalizes spelling. Twitter/X Deepfake-aware preprocessing replaces structural elements with typed markers and retains different surface cues.
 
-### YouTube
+**YouTube**
 
 | Preprocessing view | Example 1 | Example 2 |
 | --- | --- | --- |
@@ -46,29 +133,7 @@ YouTube Deepfake-aware preprocessing uses a number marker while removing URLs, m
 
 Function locations and further explanation are in the [notebook guide](NOTEBOOK_GUIDE.md#preprocessing-examples-from-the-actual-functions).
 
-## In-domain results
-
-Mean Macro-F1 across configurations in each model family. **Bold** identifies the highest mean within each row. Δ is the change from Original in **percentage points**, calculated before rounding; negative values indicate a reduction.
-
-### Twitter/X
-
-| Model family (configurations) | Original | Manual | Manual Δ (pp) | Deepfake-aware | DF-aware Δ (pp) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Machine learning (9) | **0.9581** | 0.9093 | −4.87 | 0.9548 | −0.33 |
-| Sequence models (6) | **0.9757** | 0.9344 | −4.13 | 0.9736 | −0.21 |
-| Arabic transformers (3) | **0.9906** | 0.9596 | −3.10 | 0.9857 | −0.48 |
-
-### YouTube
-
-| Model family (configurations) | Original | Manual | Manual Δ (pp) | Deepfake-aware | DF-aware Δ (pp) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Machine learning (9) | **0.8678** | 0.8587 | −0.91 | 0.8645 | −0.33 |
-| Sequence models (6) | **0.8898** | 0.8826 | −0.72 | 0.8888 | −0.10 |
-| Arabic transformers (3) | **0.9390** | 0.9303 | −0.88 | 0.9318 | −0.72 |
-
-Original has the highest family mean in these experiments. Deepfake-aware preprocessing partly recovers the Manual-view reduction but does not exceed Original in the displayed means. These are averages across configurations—not best-model scores or results on the illustrative texts. No uncertainty intervals are supplied for these descriptive means; single-seed results do not measure training-run variability.
-
-See the [table provenance and exact aggregate values](readme_assets/README.md). The examples show text transformations; measured classification results, rather than visual cleanliness, determine effectiveness.
+</details>
 
 ## Repository guide
 
@@ -78,7 +143,7 @@ See the [detailed notebook guide](NOTEBOOK_GUIDE.md) for all 290 code-cell locat
 | --- | --- |
 | `Arabic_Deepfake_Detection_Twitter.ipynb` | Main Twitter/X training and evaluation pipeline |
 | `Arabic_Deepfake_Detection_Youtube.ipynb` | Main YouTube training and evaluation pipeline |
-| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary mBERT and XLM-R experiments |
+| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary mBERT and XLM-R experiments (extended version) |
 | `EDA.ipynb` | Dataset exploration; inspect paths before running |
 | `evaluation_ml_dl.ipynb` | Artifact-based machine-learning and sequence-model evaluation |
 | `evaluation_transformers.ipynb` | Artifact-based transformer evaluation |
@@ -86,9 +151,9 @@ See the [detailed notebook guide](NOTEBOOK_GUIDE.md) for all 290 code-cell locat
 | `generate_misclassification_analysis_artifacts.py` | Error-analysis artifacts |
 | `generate_reviewer_response.py` | Additional metrics and training/cost summaries from local outputs |
 | `*_helpers.py` | Shared plotting and error-analysis functions |
-| `scripts/check_public_release.py` (local only) | Maintainer's read-only publication check; not distributed |
+| `site/` | Source of the project page |
 
-`Dataset/`, `Output/`, `paper/`, `design/`, `assets/`, and `evaluation_support/` are private local working directories, not public-repository inputs. The evaluation notebooks embed their helper code; their internal builder and development tests are not distributed. Reference papers and manuscript-editing utilities are also excluded from routine staging.
+`Dataset/` and `Output/` are local working directories and are not distributed. The evaluation notebooks embed their helper code.
 
 ## Setup
 
@@ -145,7 +210,7 @@ The YouTube source split files contain 28,272 records before overlap removal. Re
 2. Optionally run `EDA.ipynb` to inspect the authorized local data. Its outputs may contain text samples and should remain private.
 3. Run the Twitter/X and YouTube training notebooks separately. Each contains multiple model and preprocessing configurations; a full run is computationally substantial. Keep saved artifacts and metadata from the same run together under `Output/`.
 4. For supplementary multilingual experiments, use `Arabic_Deepfake_Detection_Multilingual.ipynb`. Outside Google Colab, skip the final two Google Drive export cells. Its results are in-domain comparisons, not additional cross-platform experiments.
-5. After the required training artifacts exist, run `evaluation_ml_dl.ipynb` and `evaluation_transformers.ipynb`. These are independent analyses of existing artifacts, not substitutes for training. Their helper source is embedded; no `evaluation_support` folder is needed to run them. Open each notebook from the repository root and run its cells in order.
+5. After the required training artifacts exist, run `evaluation_ml_dl.ipynb` and `evaluation_transformers.ipynb`. These are independent analyses of existing artifacts, not substitutes for training. Their helper source is embedded, so no extra support folder is needed. Open each notebook from the repository root and run its cells in order.
 6. If needed, run the standalone statistical and error-analysis scripts after checking their expected artifact paths:
 
 ```powershell
@@ -153,67 +218,34 @@ python hypothesis_testing_analysis.py
 python generate_misclassification_analysis_artifacts.py
 ```
 
-Do not overwrite an established experiment run with a differently configured run. Retain its configuration, seed, package versions, predictions, and split provenance for comparison.
-
-The statistical script generates `Output/hypothesis_tests/results_and_analysis.ipynb`, a Markdown results report rather than an additional executable pipeline. Generated reports, unused preview images, and one-off manuscript-editing scripts are not part of the publication tree.
-
-## Interpreting results
-
-Compare preprocessing choices within the intended deployment setting: the Original view is strongest in-domain in these experiments, while Manual preprocessing can help some transfer settings. There is no universally best preprocessing view.
-
-The experiments use a single seed. Sample-bootstrap confidence intervals describe test-sample uncertainty, not training-run variability; close scores should not be treated as stable rankings across seeds. Multilingual comparisons are task-specific fine-tuning results, not evaluations of general-purpose LLM-text detectors.
-
-## Before publishing to GitHub
-
-This section is for the maintainer's local working copy. The `scripts/` publication utilities are intentionally excluded from the public repository; they are not required to run the research notebooks.
-
-Ignore rules prevent routine staging of local data, outputs, checkpoints, reference documents, and temporary files. **They do not remove files already tracked by Git, clean notebook outputs, or erase Git history.** Avoid `git add .`; stage only reviewed public files.
-
-Clear notebook outputs in a separate release checkout/copy if you need to retain executed research notebooks locally. For example, in that release copy:
-
-```powershell
-jupyter nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook Arabic_Deepfake_Detection_Twitter.ipynb
-```
-
-Repeat for every notebook being published, then inspect its source, Markdown, attachments, and metadata for private information. Clearing outputs alone is not a complete privacy review.
-
-After staging the intended files, check exactly what the next commit would contain:
-
-```powershell
-git status --short
-git diff --cached --stat
-python scripts/check_public_release.py
-git diff --cached --check
-```
-
-The release checker scans the entire Git index, including unchanged tracked files. It rejects known private paths, common data/model/archive files, files above 10 MiB, and notebooks with saved outputs, execution counts, attachments, or widget state. It does not modify files and is not a comprehensive secret scanner. A failed check means the staged snapshot is not ready for publication.
-
-Before staging, use `python scripts/check_public_release.py --worktree` to check the existing tracked and non-ignored untracked files. This checks the working copy, not the next commit. The publication notebooks are saved without outputs; rerunning them can recreate private text previews, so repeat the checks after execution.
-
-For bounded publication-rule tests without training, run `python scripts/test_public_release.py`. These do not reproduce full experimental results. Also review any existing Git history before pushing: cleaning the working files does not remove historical notebook outputs. No automated check can guarantee that notebook source contains no sensitive data.
+Do not overwrite an established experiment run with a differently configured run. Retain its configuration, seed, package versions, predictions, and split provenance for comparison. The statistical script writes a Markdown results report, `Output/hypothesis_tests/results_and_analysis.ipynb`, rather than an additional executable pipeline.
 
 ## Citation
 
-If you use this work, please cite it. GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
+If you use this code or build on these results, please cite the published article. GitHub's **Cite this repository** button reads [CITATION.cff](CITATION.cff).
 
 ```bibtex
-@misc{alqahtani2026arabic,
-  title         = {Arabic Deepfake Text Detection on Social Media: Controlled
-                   Preprocessing and Cross-Platform Transferability},
-  author        = {Alqahtani, Abdulaziz and Sunba, Amal and Helmy, Tarek},
-  year          = {2026},
-  howpublished  = {\url{https://github.com/pr-Abdulaziz/Arabic-deepfake-detection}}
+@article{alqahtani2026identifying,
+  title   = {Identifying {Arabic} {AI}-Generated Text on Social Media: Preprocessing
+             Choices and Cross-Platform Generalization},
+  author  = {Alqahtani, Abdulaziz Hadi and Sunba, Amal Anas and Helmy, Tarek},
+  journal = {Journal of Undergraduate Research International},
+  volume  = {2},
+  number  = {3B},
+  pages   = {56--66},
+  year    = {2026},
+  doi     = {10.64589/juri/231577}
 }
 ```
 
-A preprint record is not yet available. This entry will be replaced with the arXiv reference, including its DOI, once the preprint is posted.
+The extended JAIT article will be added here once it is published.
 
 ## License and copyright
 
 Copyright © 2026 Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy. All rights reserved.
 
-The authors' own work in this repository — the research code and notebooks, the project page under `site/`, and the paper text, figures and tables reproduced on it — may not be copied, redistributed or republished without written permission. Viewing and forking on GitHub under GitHub's Terms of Service, citing the work, and uses permitted by law such as fair use remain allowed. See [LICENSE](LICENSE) for the full terms and how to request permission.
+The authors' own work in this repository (the research code and notebooks, and the project page under `site/`) may not be copied, redistributed or republished without written permission. Viewing and forking on GitHub under GitHub's Terms of Service, citing the work, and uses permitted by law such as fair use remain allowed. See [LICENSE](LICENSE) for the full terms and how to request permission.
 
-Third-party material keeps its own terms and is not covered: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Hugging Face logo is a trademark of Hugging Face, Inc. Dataset access and third-party model licenses are separate.
+The published articles are not covered: the JURI article is published under an exclusive license by KFUPM, and the extended JAIT article is subject to that journal's terms. Third-party material keeps its own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The KFUPM, JAIT and Hugging Face logos are trademarks of their owners, used only for identification. Dataset access and third-party model licenses are separate.
 
 > Earlier commits of this repository carried an MIT license. Copies obtained under those terms are unaffected; this notice applies going forward.
