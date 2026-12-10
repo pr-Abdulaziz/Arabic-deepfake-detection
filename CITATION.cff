@@ -18,6 +18,7 @@ authors:
     given-names: Tarek
     affiliation: "Department of Information and Computer Science, King Fahd University of Petroleum & Minerals"
 repository-code: "https://github.com/pr-Abdulaziz/Arabic-deepfake-detection"
+license: MIT
 keywords:
   - Arabic AI-generated text detection
   - deepfake text
