@@ -19,6 +19,33 @@
 *.doc
 *.pdf
 
+# Other local output folders and data or model formats
+/data/
+/datasets/
+/models/
+/checkpoints/
+/results/
+/runs/
+/logs/
+/figures/
+/exports/
+*.npy
+*.npz
+*.jsonl
+*.bin
+*.gguf
+events.out.tfevents.*
+/*.png
+/*.jpg
+/*.jpeg
+
+# Credentials and keys
+*.pem
+*.key
+kaggle.json
+credentials*.json
+.huggingface/
+
 # Local manuscript-editing utilities (not experiment code)
 /response_text_update.py
 /remove_response_label.py
