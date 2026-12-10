@@ -35,13 +35,7 @@ King Fahd University of Petroleum & Minerals (KFUPM)
     </td>
     <td>
       <b>Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability</b><br>
-      <i>Journal of Advances in Information Technology</i> · the extended version of the JURI study, with additional experiments, results and detail:
-      <ul>
-        <li><b>Experiments:</b> multilingual encoders (mBERT and XLM-R) as further baselines alongside the Arabic transformers.</li>
-        <li><b>Results:</b> statistical tests of the preprocessing effects, with bootstrap confidence intervals.</li>
-        <li><b>Information:</b> a fuller account of the experimental setup, scope and limitations.</li>
-      </ul>
-      Full details will be added here once it is published.
+      <i>Journal of Advances in Information Technology</i> · an extended version of the JURI study, with additional experiments and extended analysis. Details will be added here once it is published.
     </td>
   </tr>
 </table>
@@ -149,7 +143,7 @@ See the [detailed notebook guide](NOTEBOOK_GUIDE.md) for all 290 code-cell locat
 | --- | --- |
 | `Arabic_Deepfake_Detection_Twitter.ipynb` | Main Twitter/X training and evaluation pipeline |
 | `Arabic_Deepfake_Detection_Youtube.ipynb` | Main YouTube training and evaluation pipeline |
-| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary mBERT and XLM-R experiments (extended version) |
+| `Arabic_Deepfake_Detection_Multilingual.ipynb` | Supplementary experiments (extended version) |
 | `EDA.ipynb` | Dataset exploration; inspect paths before running |
 | `evaluation_ml_dl.ipynb` | Artifact-based machine-learning and sequence-model evaluation |
 | `evaluation_transformers.ipynb` | Artifact-based transformer evaluation |
@@ -215,7 +209,7 @@ The YouTube source split files contain 28,272 records before overlap removal. Re
 1. Review the configuration and data-loading cells. Confirm the project root, input paths, output destinations, labels, and leakage-audit counts before training. Fit learned preprocessing and features on training data only.
 2. Optionally run `EDA.ipynb` to inspect the authorized local data. Its outputs may contain text samples and should remain private.
 3. Run the Twitter/X and YouTube training notebooks separately. Each contains multiple model and preprocessing configurations; a full run is computationally substantial. Keep saved artifacts and metadata from the same run together under `Output/`.
-4. For supplementary multilingual experiments, use `Arabic_Deepfake_Detection_Multilingual.ipynb`. Outside Google Colab, skip the final two Google Drive export cells. Its results are in-domain comparisons, not additional cross-platform experiments.
+4. For the supplementary experiments, use `Arabic_Deepfake_Detection_Multilingual.ipynb`. Outside Google Colab, skip the final two Google Drive export cells.
 5. After the required training artifacts exist, run `evaluation_ml_dl.ipynb` and `evaluation_transformers.ipynb`. These are independent analyses of existing artifacts, not substitutes for training. Their helper source is embedded, so no extra support folder is needed. Open each notebook from the repository root and run its cells in order.
 6. If needed, run the standalone statistical and error-analysis scripts after checking their expected artifact paths:
 
@@ -253,5 +247,3 @@ Copyright © 2026 Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy. All rights re
 The authors' own work in this repository (the research code and notebooks, and the project page under `site/`) may not be copied, redistributed or republished without written permission. Viewing and forking on GitHub under GitHub's Terms of Service, citing the work, and uses permitted by law such as fair use remain allowed. See [LICENSE](LICENSE) for the full terms and how to request permission.
 
 The published articles are not covered: the JURI article is published under an exclusive license by KFUPM, and the extended JAIT article is subject to that journal's terms. Third-party material keeps its own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The KFUPM, JAIT and Hugging Face logos are trademarks of their owners, used only for identification. Dataset access and third-party model licenses are separate.
-
-> Earlier commits of this repository carried an MIT license. Copies obtained under those terms are unaffected; this notice applies going forward.
