@@ -246,12 +246,12 @@ If you use this code or build on these results, please cite the published articl
 
 The extended JAIT article will be added here once it is published.
 
-## License
+## License and copyright
 
-Copyright © 2026 Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy. Released under the [MIT License](LICENSE): you may use, modify and share the code as long as the copyright notice is kept. If you use it in research, please also cite the article (see [Citation](#citation)).
+Copyright © 2026 Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy. All rights reserved.
 
-The license covers the code, notebooks and project page in this repository. It does not cover:
+The authors' own work in this repository (the research code and notebooks, and the project page under `site/`) may not be copied, redistributed or republished without written permission. Viewing and forking on GitHub under GitHub's Terms of Service, citing the work, and uses permitted by law such as fair use remain allowed. See [LICENSE](LICENSE) for the full terms and how to request permission.
 
-- **The published articles.** The JURI article is published under an exclusive license by KFUPM, and the extended JAIT article is subject to that journal's terms.
-- **The datasets.** They are not distributed here, and access remains subject to the dataset's own permissions.
-- **Third-party material.** Pretrained models, software dependencies and logos keep their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The KFUPM, JAIT and Hugging Face logos are trademarks of their owners, used only for identification.
+The published articles are not covered: the JURI article is published under an exclusive license by KFUPM, and the extended JAIT article is subject to that journal's terms. Third-party material keeps its own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The KFUPM, JAIT and Hugging Face logos are trademarks of their owners, used only for identification. Dataset access and third-party model licenses are separate.
+
+> Earlier commits of this repository carried an MIT license. Copies obtained under those terms are unaffected; this notice applies going forward.
