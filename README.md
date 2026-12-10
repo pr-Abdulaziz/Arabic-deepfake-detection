@@ -35,7 +35,13 @@ King Fahd University of Petroleum & Minerals (KFUPM)
     </td>
     <td>
       <b>Arabic Deepfake Text Detection on Social Media: Controlled Preprocessing and Cross-Platform Transferability</b><br>
-      <i>Journal of Advances in Information Technology</i> · the extended version, with additional experiments. Its details will be added here once it is published.
+      <i>Journal of Advances in Information Technology</i> · the extended version of the JURI study, with additional experiments, results and detail:
+      <ul>
+        <li><b>Experiments:</b> multilingual encoders (mBERT and XLM-R) as further baselines alongside the Arabic transformers.</li>
+        <li><b>Results:</b> statistical tests of the preprocessing effects, with bootstrap confidence intervals.</li>
+        <li><b>Information:</b> a fuller account of the experimental setup, scope and limitations.</li>
+      </ul>
+      Full details will be added here once it is published.
     </td>
   </tr>
 </table>
