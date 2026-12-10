@@ -13,6 +13,8 @@
 /readme_assets/*
 !/readme_assets/README.md
 !/readme_assets/results_summary.json
+!/readme_assets/kfupm-logo-tile.svg
+!/readme_assets/jait-logo-tile.png
 
 # Evaluation notebooks are self-contained; keep builder sources and tests private
 /evaluation_support/
