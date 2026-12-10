@@ -5,6 +5,20 @@
 /design/
 /assets/
 
+# Local working folders (manuscript drafts, audits, exports) and tool settings
+/tmp/
+/outputs/
+/.claude/
+
+# Data, spreadsheets and documents never belong in this repository
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.pdf
+
 # Local manuscript-editing utilities (not experiment code)
 /response_text_update.py
 /remove_response_label.py
