@@ -260,6 +260,57 @@ h2 {
 }
 .stage-note { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 
+/* ---------- preprocessing examples ---------- */
+h3 { margin: 28px 0 12px; font-size: 1.15rem; line-height: 1.35; }
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.example {
+  margin: 0;
+  padding: 12px 14px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.example figcaption { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.45; }
+.example .gloss { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8rem; }
+.example dl { margin: 0; }
+.example dl > div { padding: 8px 0; border-top: 1px solid var(--border); }
+.example dt {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.example .plat {
+  margin-left: 4px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.example dd {
+  margin: 4px 0 0;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  text-align: right;
+}
+.tok {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #e8f2ff;
+  color: #1a4f8f;
+  font: 600 0.72rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 /* ---------- headline numbers ---------- */
 .kpis {
   display: grid;
@@ -342,6 +393,7 @@ footer .copyright { margin: 12px auto 0; max-width: 720px; font-size: 0.82rem; }
     transform: translateX(-50%) rotate(135deg);
   }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .examples { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }

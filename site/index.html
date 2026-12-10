@@ -77,6 +77,7 @@
 
 <section id="methodology">
   <h2>Methodology</h2>
+  <p>Two benchmarks pair authentic Arabic posts from Twitter/X and YouTube with AI-generated rewrites, each made with one of six deception strategies: exaggeration, omission, contradiction, satirical tone, clickbait or mixed truths.</p>
   <ol class="flow" aria-label="Study pipeline">
     <li class="stage">
       <span class="stage-step">1 &middot; Data</span>
@@ -100,6 +101,29 @@
     </li>
   </ol>
   <p class="note">Manual preprocessing strips URLs, mentions, hashtags, emojis, diacritics and Latin text; deepfake-aware preprocessing keeps cues that may separate human and AI text.</p>
+
+  <h3>Preprocessing examples</h3>
+  <div class="examples">
+    <figure class="example">
+      <figcaption><b>Example 1</b><span class="gloss">&ldquo;Urgent!!! Watch the show 2025&rdquo;, with elongation, diacritics, a link, a mention, a hashtag, Latin text and an emoji</span></figcaption>
+      <dl>
+        <div><dt>Original</dt><dd lang="ar" dir="rtl">عااااجل!!! شَاهِد العرض 2025 https://example.com @demo #تقنية AI 😊</dd></div>
+        <div><dt>Manual</dt><dd lang="ar" dir="rtl">عاجل. شاهد العرض 2025</dd></div>
+        <div><dt>Deepfake-aware <span class="plat">Twitter/X</span></dt><dd lang="ar" dir="rtl">عااجل. شَاهِد العرض <span class="tok" dir="ltr">&lt;NUMBER&gt;</span> <span class="tok" dir="ltr">&lt;URL&gt;</span> <span class="tok" dir="ltr">&lt;MENTION&gt;</span> <span class="tok" dir="ltr">&lt;HASHTAG&gt;</span> <span class="tok" dir="ltr">&lt;LATIN&gt;</span></dd></div>
+        <div><dt>Deepfake-aware <span class="plat">YouTube</span></dt><dd lang="ar" dir="rtl">عااجل. شاهد العرض <span class="tok" dir="ltr">&lt;NUMBER&gt;</span></dd></div>
+      </dl>
+    </figure>
+    <figure class="example">
+      <figcaption><b>Example 2</b><span class="gloss">&ldquo;To everyone: this is beautiful 123!!&rdquo;, with alef and yeh variants, tatweel, elongation and Arabic-Indic digits</span></figcaption>
+      <dl>
+        <div><dt>Original</dt><dd lang="ar" dir="rtl">إلى الجميع: هــذا جمييييل ١٢٣!!</dd></div>
+        <div><dt>Manual</dt><dd lang="ar" dir="rtl">الي الجميع هذا جميل ١٢٣.</dd></div>
+        <div><dt>Deepfake-aware <span class="plat">Twitter/X</span></dt><dd lang="ar" dir="rtl">الي الجميع هذا جمييل <span class="tok" dir="ltr">&lt;NUMBER&gt;</span>.</dd></div>
+        <div><dt>Deepfake-aware <span class="plat">YouTube</span></dt><dd lang="ar" dir="rtl">إلى الجميع هذا جمييل <span class="tok" dir="ltr">&lt;NUMBER&gt;</span>.</dd></div>
+      </dl>
+    </figure>
+  </div>
+  <p class="note">Synthetic sentences run through the actual preprocessing functions in the notebooks, not quotations from the restricted dataset. Manual output is the same on both platforms.</p>
 </section>
 
 <section id="results">
