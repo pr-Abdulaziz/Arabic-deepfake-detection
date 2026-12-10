@@ -7,8 +7,8 @@ This notice covers the authors' own work in this repository and in the
 associated project page, including:
 
   - the research code, notebooks and helper modules authored for this project;
-  - the project page under site/ (its markup, stylesheet and layout);
-  - the paper text, figures and tables reproduced on that page.
+  - the project page under site/ (its markup, stylesheet and layout, and the
+    summaries, tables and diagrams written for it).
 
 THIRD-PARTY MATERIAL IS NOT COVERED
 
@@ -16,6 +16,15 @@ Material created by others keeps its own terms and is not licensed by this
 notice. See THIRD_PARTY_NOTICES.md. Pretrained models, datasets and software
 dependencies referenced or loaded by this code remain subject to the licences
 and terms of their respective providers.
+
+THE PUBLISHED ARTICLES ARE NOT COVERED
+
+The article "Identifying Arabic AI-Generated Text on Social Media: Preprocessing
+Choices and Cross-Platform Generalization" (Journal of Undergraduate Research
+International, https://doi.org/10.64589/juri/231577) is published under an
+exclusive license by King Fahd University of Petroleum & Minerals. Its extended
+version, accepted by the Journal of Advances in Information Technology, is
+subject to that journal's terms. Neither article is licensed by this notice.
 
 NO PERMISSION TO COPY OR REPUBLISH
 
