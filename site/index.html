@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Identifying Arabic AI-Generated Text on Social Media</title>
-<meta name="description" content="Project page for &ldquo;Identifying Arabic AI-Generated Text on Social Media: Preprocessing Choices and Cross-Platform Generalization&rdquo; (Journal of Undergraduate Research International, 2026): machine-learning, sequence and transformer detectors on Twitter/X and YouTube under three preprocessing views, in-domain and across platforms.">
+<meta name="description" content="Project page for &ldquo;Identifying Arabic AI-Generated Text on Social Media: Preprocessing Choices and Cross-Platform Generalization&rdquo; (Journal of Undergraduate Research International, 2026).">
 <meta name="copyright" content="Copyright (c) 2026 Abdulaziz Alqahtani, Amal Sunba and Tarek Helmy. All rights reserved.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -54,7 +54,7 @@
       <img class="venue-mark" src="assets/jait-logo.png" alt="JAIT" width="138" height="67">
       <div class="venue-text">
         <span class="pill pill-wait">Accepted &middot; in production</span>
-        Extended version, with additional experiments, in the <i>Journal of Advances in Information Technology</i>
+        Extended version in the <i>Journal of Advances in Information Technology</i>
       </div>
     </li>
   </ul>
@@ -72,14 +72,11 @@
 
 <section id="overview">
   <h2>Overview</h2>
-  <p>Large language models make it easy to produce fluent Arabic text written to mislead, and detection that works on one platform may not carry over to another. This study compares classical machine-learning, sequence and transformer models for telling human-written from AI-generated Arabic posts on Twitter/X and YouTube, treating text preprocessing as a controlled experimental variable. Each model is tested on its own platform and, without retraining, on the other one.</p>
-  <p class="note">Here, <em>deepfake text</em> means AI-generated rewrites of real posts made with deceptive strategies. The models predict human versus AI-generated text; they do not check whether a statement is true.</p>
+  <p>This study compares machine-learning, sequence and transformer models for telling human-written from AI-generated Arabic posts on Twitter/X and YouTube. Preprocessing is treated as a controlled variable, and every model is tested on its own platform and, without retraining, on the other one.</p>
 </section>
 
 <section id="methodology">
   <h2>Methodology</h2>
-  <p>Two previously built benchmarks pair authentic Arabic posts from Twitter/X and YouTube with AI-generated rewrites. Each rewrite applies one of six deception strategies: exaggeration, omission, contradiction, satirical tone, clickbait or mixed truths.</p>
-
   <ol class="flow" aria-label="Study pipeline">
     <li class="stage">
       <span class="stage-step">1 &middot; Data</span>
@@ -89,7 +86,7 @@
     <li class="stage">
       <span class="stage-step">2 &middot; Preprocessing</span>
       <span class="chips"><span>Original</span><span>Manual</span><span>Deepfake-aware</span></span>
-      <span class="stage-note">Three views, the controlled factor</span>
+      <span class="stage-note">Three views, one controlled factor</span>
     </li>
     <li class="stage">
       <span class="stage-step">3 &middot; Models</span>
@@ -102,16 +99,7 @@
       <span class="stage-note">Macro-F1, both transfer directions</span>
     </li>
   </ol>
-
-  <h3>Preprocessing views</h3>
-  <ul>
-    <li><b>Original</b> &mdash; the cleaned text with no further normalization; the baseline.</li>
-    <li><b>Manual</b> &mdash; removes URLs, mentions, hashtags, emojis, diacritics and Latin characters, and collapses repeated characters.</li>
-    <li><b>Deepfake-aware</b> &mdash; targeted normalization that keeps cues which may separate human and AI text: typed placeholders on Twitter/X, a more conservative treatment on YouTube.</li>
-  </ul>
-
-  <h3>Models and evaluation</h3>
-  <p>Classical machine learning uses SVM, logistic regression and random forest on TF-IDF, Word2Vec-CBOW or FastText features; sequence models use LSTM and Bi-LSTM; transformers fine-tune AraBERTv2, MARBERTv2 and CAMeLBERT. Every model is scored with Macro-F1 on a fixed held-out test set from its own platform, then applied to the other platform without retraining.</p>
+  <p class="note">Manual preprocessing strips URLs, mentions, hashtags, emojis, diacritics and Latin text; deepfake-aware preprocessing keeps cues that may separate human and AI text.</p>
 </section>
 
 <section id="results">
@@ -138,57 +126,18 @@
       <p class="kpi-meta">AraBERTv2 &middot; original view</p>
     </div>
   </div>
-  <p class="note">Best Macro-F1 in each setting. Arrows mark cross-platform transfer: trained on the first platform, tested on the second without retraining.</p>
-
-  <div class="table-wrap">
-    <table class="grid">
-      <caption>Highest Macro-F1 among all evaluated models, by setting and preprocessing view. Bold marks the best view in each row.</caption>
-      <thead>
-        <tr><th>Setting</th><th class="num">Original</th><th class="num">Manual</th><th class="num">Deepfake-aware</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Twitter/X, in-domain</th>
-          <td class="num best"><b>0.9912</b><span class="model">CAMeLBERT</span></td>
-          <td class="num">0.9625<span class="model">MARBERTv2</span></td>
-          <td class="num">0.9869<span class="model">MARBERTv2</span></td>
-        </tr>
-        <tr>
-          <th scope="row">YouTube, in-domain</th>
-          <td class="num best"><b>0.9409</b><span class="model">MARBERTv2</span></td>
-          <td class="num">0.9354<span class="model">MARBERTv2</span></td>
-          <td class="num">0.9369<span class="model">MARBERTv2</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Twitter/X &rarr; YouTube</th>
-          <td class="num">0.7461<span class="model">CAMeLBERT</span></td>
-          <td class="num best"><b>0.8364</b><span class="model">MARBERTv2</span></td>
-          <td class="num">0.7613<span class="model">SVM + FastText</span></td>
-        </tr>
-        <tr>
-          <th scope="row">YouTube &rarr; Twitter/X</th>
-          <td class="num best"><b>0.9433</b><span class="model">AraBERTv2</span></td>
-          <td class="num">0.9070<span class="model">AraBERTv2</span></td>
-          <td class="num">0.9099<span class="model">AraBERTv2</span></td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="note">Values from Tables 4 and 8 of the published article. These are single-seed results, so close scores should not be read as stable rankings.</p>
-  </div>
+  <p class="note">Best Macro-F1 in each setting. Arrows mark cross-platform transfer without retraining.</p>
 </section>
 
 <section id="analysis">
   <h2>Analysis</h2>
   <ul class="findings">
-    <li><b>Transformers lead in-domain.</b> On both platforms, fine-tuned Arabic transformers scored highest, followed by sequence models and then classical machine learning. The best transformers significantly outperformed the strongest machine-learning and sequence baselines in the paper&rsquo;s family-level tests.</li>
-    <li><b>Lighter preprocessing was usually better in-domain.</b> Keeping the original text generally gave the best results. Aggressive manual normalization often removed signals that aided detection; deepfake-aware preprocessing reduced that loss but did not consistently beat the original text.</li>
-    <li><b>Transfer across platforms is much harder, and direction matters.</b> Cross-platform scores were consistently lower than in-domain scores, and transfer from YouTube to Twitter/X was more stable than the reverse. Manual preprocessing consistently helped Twitter/X &rarr; YouTube transfer, while the original view was generally more stable in the other direction.</li>
-    <li><b>Omissions and contradictions are the hardest deceptions.</b> Error analysis found these two categories the most difficult on both platforms; mixed truths were also challenging on YouTube.</li>
+    <li><b>Transformers lead in-domain</b> on both platforms, ahead of sequence and classical machine-learning models.</li>
+    <li><b>Original text usually worked best in-domain.</b> Aggressive manual cleaning often removed useful signals; deepfake-aware preprocessing reduced that loss without consistently beating the original.</li>
+    <li><b>Cross-platform transfer is much harder</b>, and more stable from YouTube to Twitter/X than the reverse.</li>
+    <li><b>Omissions and contradictions</b> were the hardest deception types on both platforms.</li>
   </ul>
-
-  <div class="callout">
-    <p><b>Scope.</b> The study covers two benchmark datasets, and each platform&rsquo;s generated texts came from a single LLM, so some patterns may reflect those generators rather than Arabic AI-generated text in general. Platform, collection period and generator differ together, so the transfer results do not isolate a platform effect. All experiments use a single seed.</p>
-  </div>
+  <p class="note">Scope: two benchmark datasets, one generator LLM per platform and a single seed, so some patterns may reflect these generators rather than Arabic AI-generated text in general.</p>
 </section>
 
 <section id="citation">
@@ -208,8 +157,8 @@
 }</pre>
   </div>
 
-  <div class="callout callout-soon">
-    <p><b>More to come.</b> Further details, including the extended experiments, will be added here after the JAIT version is published.</p>
+  <div class="callout">
+    <p><b>More to come.</b> Further details will be added after the extended JAIT version is published.</p>
   </div>
 </section>
 
